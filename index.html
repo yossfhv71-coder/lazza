@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="أكلات بيتية محضّرة بحب من لذّة. ورق عنب، ملفوف، مكرونة بالبشاميل وكرات البطاطس.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>لذّة | أكلات بيتية بطعم الحكاية</title>
+</head>
+<body>
+  <div class="preview-banner">واجهة عرض — إرسال الطلبات متاح عبر واتساب فقط</div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="لذّة، الصفحة الرئيسية">
+      <span class="brand-mark">ل</span><span><strong>لذّة</strong><small>LAZZA · طعم البيت</small></span>
+    </a>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="#menu">قائمتنا</a><a href="#story">حكايتنا</a><a href="#contact">تواصل معنا</a>
+    </nav>
+    <button class="cart-trigger" id="open-cart" aria-label="افتح سلة المشتريات">السلة <span id="cart-count">٠</span></button>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> محضّر بحب، ويُقدّم بفخر</span>
+        <h1>كل لقمة<br><em>لها لذّة.</em></h1>
+        <p>نكهات من مطبخ البيت، بلمسة تليق بلحظاتكم الجميلة.</p>
+        <a class="button button-dark" href="#menu">اكتشفوا قائمتنا <span>←</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span><span>طعم بيتي، وذكريات تدوم</span></div>
+      </div>
+      <div class="hero-art" aria-label="أطباق منزلية طازجة">
+        <div class="hero-photo hero-photo-main"></div><div class="hero-photo hero-photo-small"></div>
+        <div class="hero-seal"><span>صُنع<br>بـ<strong>حب</strong></span><b>✳</b></div>
+        <span class="hero-caption">من مطبخنا إلى مائدتكم</span>
+      </div>
+      <div class="hero-bottom"><span>01 — 04</span><span class="scroll-mark">اكتشفوا الطعم <b>↓</b></span></div>
+    </section>
+    <section class="intro section-wrap" id="story">
+      <span class="eyebrow">حكاية من القلب</span>
+      <p>نؤمن أن <em>الأكل يجمعنا</em>، وأن أجمل النكهات تبدأ من مطبخ يشبه البيت.</p><span class="intro-rule"></span>
+    </section>
+    <section class="menu section-wrap" id="menu">
+      <div class="section-heading"><div><span class="eyebrow">اختيرت لكم بعناية</span><h2>من قائمتنا <em>إليكم</em></h2></div><span class="heading-side">طازج يومياً<br>بمكونات نحبها</span></div>
+      <div class="product-grid" id="products" aria-live="polite"></div>
+    </section>
+    <section class="quote-band"><span>✳</span><p>مذاق البيت، <em>في كل مناسبة.</em></p><span>✳</span></section>
+    <section class="promise section-wrap">
+      <div class="promise-image"></div>
+      <div class="promise-copy"><span class="eyebrow">من بيتنا إلى بيتكم</span><h2>نكهة مألوفة،<br><em>ولحظة استثنائية.</em></h2><p>نحضّر أطباقنا بكميات محدودة وبعناية يومية، لتصل إليكم طازجة كما نحب أن نقدّمها لأهلنا.</p><a href="#menu" class="text-link">تصفّحوا الأطباق <b>←</b></a></div>
+    </section>
+  </main>
+  <footer id="contact">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">ل</span><span><strong>لذّة</strong><small>LAZZA · طعم البيت</small></span></a>
+    <p>كل لقمة لها لذّة.</p><a href="https://wa.me/966537107418" target="_blank" rel="noreferrer">نحن قريبون على واتساب ↗</a><small>© لذّة ٢٠٢٦ · صُنع بحب في السعودية</small>
+  </footer>
+  <div class="overlay" id="cart-overlay" hidden>
+    <button class="overlay-shade" data-close aria-label="إغلاق"></button>
+    <aside class="side-panel" aria-labelledby="cart-title">
+      <div class="panel-heading"><div><span class="eyebrow">اختياراتكم</span><h2 id="cart-title">سلة لذّة</h2></div><button class="close-button" data-close aria-label="إغلاق">×</button></div>
+      <div id="cart-items" class="cart-items"></div><div class="cart-footer" id="cart-footer"></div>
+    </aside>
+  </div>
+  <div class="overlay" id="checkout-overlay" hidden>
+    <button class="overlay-shade" data-close aria-label="إغلاق"></button>
+    <aside class="side-panel checkout-panel">
+      <div class="panel-heading"><div><span class="eyebrow">على مهل، اقتربت</span><h2>إتمام الطلب</h2></div><button class="close-button" data-close aria-label="إغلاق">×</button></div>
+      <form id="checkout-form" class="checkout-form">
+        <label>الاسم الكامل<input name="name" autocomplete="name" required minlength="2"></label>
+        <label>رقم الجوال<input name="phone" autocomplete="tel" inputmode="tel" required placeholder="05xxxxxxxx"></label>
+        <label>العنوان بالتفصيل<textarea name="address" required minlength="8" rows="2" placeholder="المدينة، الحي، الشارع، رقم المبنى"></textarea></label>
+        <label>ملاحظات إضافية<textarea name="notes" rows="2" placeholder="أي تفاصيل تساعدنا على تجهيز طلبكم"></textarea></label>
+        <fieldset><legend>طريقة الدفع</legend>
+          <label class="radio-choice"><input type="radio" name="paymentMethod" value="transfer" checked><span><b>تحويل بنكي</b><small>أرسلوا الإيصال عبر واتساب بعد التواصل</small></span></label>
+          <label class="radio-choice"><input type="radio" name="paymentMethod" value="cod"><span><b>الدفع عند الاستلام</b><small>نقداً عند وصول طلبكم</small></span></label>
+        </fieldset>
+        <div id="transfer-info" class="transfer-info">الآيبان<br><b dir="ltr">SA6330100991107593575099</b><br>تأكدوا من بيانات الطلب عبر واتساب قبل التحويل.</div>
+        <div id="checkout-summary" class="checkout-summary"></div><div class="form-error" id="checkout-error"></div>
+        <button class="button button-dark full-button" type="submit">متابعة إلى واتساب <span>↗</span></button>
+      </form>
+    </aside>
+  </div>
+  <div class="overlay success-overlay" id="success-overlay" hidden>
+    <button class="overlay-shade" data-close aria-label="إغلاق"></button>
+    <section class="success-card">
+      <button class="close-button" data-close aria-label="إغلاق">×</button><span class="success-icon">✓</span><span class="eyebrow">جاهزون لإرسال طلبكم</span>
+      <h2>شكراً لاختياركم <em>لذّة</em></h2><p>رقم الطلب للمرجعية</p><strong class="order-number" id="success-number"></strong>
+      <div id="success-summary" class="success-summary"></div><p class="preview-disclaimer">هذا الموقع واجهة عرض؛ لا تُسجّل الطلبات في قاعدة بيانات. أرسلوا الطلب عبر واتساب لإتمامه.</p>
+      <a id="whatsapp-link" class="button button-dark full-button" target="_blank" rel="noreferrer">إرسال الطلب عبر واتساب ↗</a>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
